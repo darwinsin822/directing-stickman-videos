@@ -58,4 +58,15 @@ Anima por código capas de personajes, fondos y utilería para renderizar el MP4
 | **B9** | Whiteboard Animation | Trazos finos de pluma negra dibujan, etiquetan y editan un diagrama en pizarra blanca. | Psicología, hábitos, procesos, comparaciones |
 | **B10** | Slice of Life | Figuras blancas actuando decisiones cotidianas en escenas nocturnas frías o interiores cálidos. | Hábitos con el móvil, oportunidades perdidas, decisiones diarias |
 
+---
+
+## Utilidades integradas (control de calidad)
+
+- **`references/shorts-retention-style-bible.md`** — Guía compacta de ritmo narrativo, gancho, transiciones y sonoridad (`-14 LUFS`), adaptada de [`mromidev/claude-animated-shorts`](https://github.com/mromidev/claude-animated-shorts) (licencia MIT).
+- **`scripts/audio_loudness_check.py`** — Validador determinista con `ffmpeg ebur128` para comprobar `LUFS`, `LRA` y *true peak* (`dBTP`) en cualquier video exportado:
+
+```bash
+python3 scripts/audio_loudness_check.py salida.mp4 --strict
+```
+
 Consulta [`SKILL.md`](./SKILL.md) para ver todas las reglas y referencias.
