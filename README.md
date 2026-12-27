@@ -69,4 +69,16 @@ Anima por código capas de personajes, fondos y utilería para renderizar el MP4
 python3 scripts/audio_loudness_check.py salida.mp4 --strict
 ```
 
+### Automatización en lote (Cómic Vertical + Auditoría Nexus / DeepSeek)
+
+- **`scripts/comic_video_renderer.mjs`** — Renderizador cómic 2D (`1080×1920`, `30 fps`, *halftone*, líneas de velocidad, onomatopeyas, subtítulos palabra por palabra y motivos propios para cada historia).
+- **`scripts/batch_comic_shorts.py`** — Orquestador en lote con Kokoro TTS, mezcla BGM/SFX, `loudnorm` (`-14 LUFS`), compresión directa `<50 MiB` para TikTok, compuerta anti-repetición y `--clean-cache`.
+- **`scripts/nexus_visual_audit.py`** — Auditor determinista de repetición interna/histórica y coherencia guion ↔ imagen (complementa la auditoría con Nexus / DeepSeek).
+- **`references/batch-comic-automation.md`** — Guía de uso del flujo completo de lote, auditoría y limpieza.
+
+```bash
+python3 scripts/nexus_visual_audit.py batch.json --history prior_motifs.json
+python3 scripts/batch_comic_shorts.py batch.json --out-dir ./out --work-dir ./work --clean-cache
+```
+
 Consulta [`SKILL.md`](./SKILL.md) para ver todas las reglas y referencias.
